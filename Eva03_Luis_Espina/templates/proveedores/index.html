@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block titulo %}Especialistas - Administrador{% endblock %}
+
+{% block contenido %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="display-5 mb-0">
+                <i class="fas fa-user-md text-info me-2"></i>Gestión de Especialistas
+            </h1>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{% url 'proveedores_crear' %}" class="btn btn-success btn-lg">
+                <i class="fas fa-plus me-2"></i>Nuevo Especialista
+            </a>
+        </div>
+    </div>
+
+    {% if messages %}
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        {% for message in messages %}
+            <strong>{{ message }}</strong>
+        {% endfor %}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endif %}
+
+    {% if proveedores %}
+    <div class="table-responsive">
+        <table class="table table-hover table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Especialidad</th>
+                    <th>Teléfono</th>
+                    <th>Email</th>
+                    <th>Ciudad</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for proveedor in proveedores %}
+                <tr>
+                    <td>{{ proveedor.id }}</td>
+                    <td>{{ proveedor.nombre }}</td>
+                    <td>{{ proveedor.contacto }}</td>
+                    <td>{{ proveedor.telefono }}</td>
+                    <td>
+                        <a href="mailto:{{ proveedor.email }}">{{ proveedor.email }}</a>
+                    </td>
+                    <td>{{ proveedor.ciudad }}</td>
+                    <td>
+                        <a href="{% url 'proveedores_editar' proveedor.id %}" class="btn btn-sm btn-primary" title="Editar">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="{% url 'proveedores_eliminar' proveedor.id %}" class="btn btn-sm btn-danger" onclick="return confirm('¿Estás seguro de que deseas eliminar este especialista?');" title="Eliminar">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-warning" role="alert">
+        <h4 class="alert-heading">Sin especialistas</h4>
+        <p>No hay especialistas registrados. <a href="{% url 'proveedores_crear' %}">Registrar el primer especialista</a></p>
+    </div>
+    {% endif %}
+
+    <div class="mt-4">
+        <a href="{% url 'inicio' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Volver al Inicio
+        </a>
+    </div>
+</div>
+{% endblock %}

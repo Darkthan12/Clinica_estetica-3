@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block titulo %}Registro Cliente{% endblock %}
+
+{% block contenido %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h1 class="h3 mb-4">Registro de Cliente</h1>
+            <div class="card">
+                <div class="card-body p-4">
+                    <form method="POST" autocomplete="off" novalidate>
+                        {% csrf_token %}
+                        {% if formulario.non_field_errors %}
+                        <div class="mb-2">
+                            {% for err in formulario.non_field_errors %}
+                                <div class="text-danger small">{{ err }}</div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                {{ formulario.nombre.label_tag }}
+                                {{ formulario.nombre }}
+                                {% for err in formulario.nombre.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                {{ formulario.rut.label_tag }}
+                                {{ formulario.rut }}
+                                {% for err in formulario.rut.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                {{ formulario.email.label_tag }}
+                                {{ formulario.email }}
+                                {% for err in formulario.email.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ formulario.telefono.label_tag }}
+                                {{ formulario.telefono }}
+                                {% for err in formulario.telefono.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ formulario.ciudad.label_tag }}
+                                {{ formulario.ciudad }}
+                                {% for err in formulario.ciudad.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            {{ formulario.direccion.label_tag }}
+                            {{ formulario.direccion }}
+                            {% for err in formulario.direccion.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+                        </div>
+
+                        {% if show_password and formulario.password1 and formulario.password2 %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ formulario.password1.label_tag }}
+                                {{ formulario.password1 }}
+                                {% for err in formulario.password1.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ formulario.password2.label_tag }}
+                                {{ formulario.password2 }}
+                                {% for err in formulario.password2.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-success">Registrar</button>
+                            <a href="{% url 'inicio' %}" class="btn btn-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block titulo %}Agendar Cita{% endblock %}
+
+{% block contenido %}
+<div class="container py-5">
+            <div class="card shadow">
+                <div class="card-body p-4">
+                    <form method="POST" novalidate>
+                        {% csrf_token %}
+                        {% if admin_mode %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="empleado" class="form-label">Especialista *</label>
+                                <select class="form-select" id="empleado" name="empleado" required>
+                                    <option value="">Seleccionar especialista</option>
+                                    {% for e in empleados %}
+                                    <option value="{{ e.id }}">{{ e.nombre }}{% if e.apellido %} {{ e.apellido }}{% endif %}{% if e.cargo %} - {{ e.cargo }}{% else %} - {{ e.especialidad }}{% endif %}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="servicio" class="form-label">Servicio *</label>
+                                <select class="form-select" id="servicio" name="servicio" required>
+                                    <option value="">Seleccionar servicio</option>
+                                    {% for s in servicios %}
+                                    <option value="{{ s.id }}" data-precio="{{ s.precio }}" data-descripcion="{{ s.descripcion|default:'' }}">
+                                        {{ s.nombre }}{% if s.precio %} - ${{ s.precio }}{% endif %}{% if s.descripcion %} | {{ s.descripcion|truncatewords:8 }}{% endif %}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                                <div class="mt-2">
+                                    <label class="form-label">Descripción:</label>
+                                    <div id="servicio-descripcion" class="form-control bg-light" style="min-height:60px;" readonly></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="nombre_cliente" class="form-label">Nombre *</label>
+                                    <input type="text" class="form-control" id="nombre_cliente" name="nombre_cliente" required value="{% if cliente %}{{ cliente.nombre }}{% endif %}">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="email_cliente" class="form-label">Email *</label>
+                                    <input type="email" class="form-control" id="email_cliente" name="email_cliente" required value="{% if cliente %}{{ cliente.email }}{% endif %}">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="telefono_cliente" class="form-label">Teléfono</label>
+                                    <input type="text" class="form-control" id="telefono_cliente" name="telefono_cliente" value="{% if cliente %}{{ cliente.telefono }}{% endif %}">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="fecha_servicio" class="form-label">Fecha y Hora de la Cita *</label>
+                                <input type="datetime-local" class="form-control" id="fecha_servicio" name="fecha_servicio" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="costo" class="form-label">Costo del Tratamiento *</label>
+                                <input type="number" class="form-control" id="costo" name="costo" step="0.01" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="estado" class="form-label">Estado *</label>
+                            <select class="form-select" id="estado" name="estado" required>
+                                <option value="pendiente">Pendiente</option>
+                                <option value="en_progreso">En Progreso</option>
+                                <option value="completado">Completado</option>
+                            </select>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-save me-2"></i>Guardar Cita
+                            </button>
+                            <a href="{% url 'servicios_lista' %}" class="btn btn-secondary btn-lg">
+                                <i class="fas fa-times me-2"></i>Cancelar
+                            </a>
+                        </div>
+                        {% else %}
+                        <!-- Cliente/usuario booking form (if needed) -->
+                        {% endif %}
+                        <!-- Se elimina campo de descripción; se usa el servicio seleccionado como descripción -->
+
+                        <div class="mb-3">
+                            <label for="servicio" class="form-label">Seleccionar Servicio *</label>
+                            <select class="form-select" id="servicio" name="servicio" required>
+                                <option value="">Seleccionar servicio</option>
+                                {% for s in servicios %}
+                                <option value="{{ s.id }}" data-precio="{{ s.precio }}" data-descripcion="{{ s.descripcion|default:'' }}">
+                                    {{ s.nombre }}{% if s.precio %} - ${{ s.precio }}{% endif %}{% if s.descripcion %} | {{ s.descripcion|truncatewords:8 }}{% endif %}
+                                </option>
+                                {% endfor %}
+                            </select>
+                            <div class="mt-2">
+                                <label class="form-label">Descripción:</label>
+                                <div id="servicio-descripcion" class="form-control bg-light" style="min-height:60px;" readonly></div>
+                            </div>
+                            <div class="mt-2">
+                                <label class="form-label">Costo:</label>
+                                <input type="text" class="form-control bg-light" id="costo" name="costo" readonly>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="empleado" class="form-label">Seleccionar Estilista *</label>
+                            <select class="form-select" id="empleado" name="empleado" required>
+                                <option value="">Seleccionar empleado</option>
+                                {% for e in empleados %}
+                                <option value="{{ e.id }}">{{ e.nombre }}{% if e.apellido %} {{ e.apellido }}{% endif %}{% if e.cargo %} - {{ e.cargo }}{% else %} - {{ e.especialidad }}{% endif %}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="fecha_servicio" class="form-label">Fecha y Hora *</label>
+                                <input type="datetime-local" class="form-control" id="fecha_servicio" name="fecha_servicio" required>
+                            </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="nombre_cliente" class="form-label">Nombre *</label>
+                                <input type="text" class="form-control" id="nombre_cliente" name="nombre_cliente" required value="{% if cliente %}{{ cliente.nombre }}{% endif %}">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="email_cliente" class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="email_cliente" name="email_cliente" required value="{% if cliente %}{{ cliente.email }}{% endif %}">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="telefono_cliente" class="form-label">Teléfono</label>
+                                <input type="text" class="form-control" id="telefono_cliente" name="telefono_cliente" value="{% if cliente %}{{ cliente.telefono }}{% endif %}">
+                            </div>
+
+
+                            <div class="d-flex gap-2">
+                                    <button type="submit" class="btn btn-success btn-lg">Agendar Cita</button>
+                                    <a href="{% url 'inicio' %}" class="btn btn-secondary btn-lg">Cancelar</a>
+                                </div>
+                            {% if admin_mode %}
+                            <div class="mt-3">
+                                <a href="{% url 'servicios_lista' %}" class="btn btn-outline-secondary">&larr; Volver a la lista</a>
+                            </div>
+                            {% endif %}
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<script>
+// Actualizar el campo costo y la descripción cuando se selecciona un servicio
+document.addEventListener('DOMContentLoaded', function(){
+    const servicioSelect = document.getElementById('servicio');
+    const costoInput = document.getElementById('costo');
+    const descripcionDiv = document.getElementById('servicio-descripcion');
+    function updateDescripcionYCosto(){
+        const opt = servicioSelect.options[servicioSelect.selectedIndex];
+        const descripcion = opt ? opt.getAttribute('data-descripcion') : '';
+        const precio = opt ? opt.getAttribute('data-precio') : '';
+        descripcionDiv.textContent = descripcion || 'Sin descripción disponible.';
+        if(costoInput) costoInput.value = precio || '';
+    }
+    if(servicioSelect){
+        servicioSelect.addEventListener('change', updateDescripcionYCosto);
+        // Inicializar costo y descripción si ya hay una opción seleccionada por defecto
+        updateDescripcionYCosto();
+    }
+    // Si existe selector de pacientes (modo admin), usarlo para prefilar campos
+    const pacienteSelect = document.getElementById('paciente');
+    const nombreInput = document.getElementById('nombre_cliente');
+    const emailInput = document.getElementById('email_cliente');
+    const telefonoInput = document.getElementById('telefono_cliente');
+    if(pacienteSelect){
+        pacienteSelect.addEventListener('change', function(){
+            const opt = pacienteSelect.options[pacienteSelect.selectedIndex];
+            if(!opt) return;
+            const nombre = opt.getAttribute('data-nombre');
+            const email = opt.getAttribute('data-email');
+            const telefono = opt.getAttribute('data-telefono');
+            if(nombreInput && nombre) nombreInput.value = nombre;
+            if(emailInput && email) emailInput.value = email;
+            if(telefonoInput && telefono) telefonoInput.value = telefono;
+        });
+    }
+    // Toggle manual patient fields when admin checks the option
+    const manualToggle = document.getElementById('manual_toggle');
+    const manualFields = document.getElementById('manual_fields');
+    if(manualToggle && manualFields){
+        manualToggle.addEventListener('change', function(){
+            if(manualToggle.checked){
+                manualFields.style.display = 'block';
+                // make manual inputs required
+                if(nombreInput) nombreInput.required = true;
+                if(emailInput) emailInput.required = true;
+            } else {
+                manualFields.style.display = 'none';
+                if(nombreInput) nombreInput.required = false;
+                if(emailInput) emailInput.required = false;
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

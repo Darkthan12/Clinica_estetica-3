@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block titulo %}Panel de Administrador{% endblock %}
+
+{% block contenido %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <div class="alert alert-info">
+                <h4 class="alert-heading">Panel de Administrador</h4>
+                <p class="mb-0">Acceso rápido a secciones administrativas</p>
+            </div>
+
+            <div class="d-flex flex-wrap gap-3 align-items-center">
+                <a href="{% url 'productos' %}" class="btn btn-lg btn-secondary" style="min-width:180px;">
+                    <i class="fas fa-boxes me-2"></i>Inventario
+                </a>
+
+                <a href="{% url 'proveedores_lista' %}" class="btn btn-lg btn-warning" style="min-width:180px;">
+                    <i class="fas fa-users me-2"></i>Proveedores
+                </a>
+
+                <a href="{% url 'servicios_lista' %}" class="btn btn-lg btn-info" style="min-width:180px;">
+                    <i class="fas fa-calendar-check me-2"></i>Agenda
+                </a>
+
+                <a href="{% url 'estilistas_lista' %}" class="btn btn-lg btn-dark" style="min-width:180px;">
+                    <i class="fas fa-user-tie me-2"></i>Empleados
+                </a>
+                <a href="{% url 'servicios_ofrecidos' %}" class="btn btn-lg btn-outline-info" style="min-width:220px;">
+                    <i class="fas fa-concierge-bell me-2"></i>Servicios Ofrecidos
+                </a>
+                <a href="{% url 'clientes_lista' %}" class="btn btn-lg btn-primary" style="min-width:220px;">
+                    <i class="fas fa-user me-2"></i>Clientes
+                    <span class="badge bg-success ms-2">Activos: {{ clientes_activos|default:0 }}</span>
+                    <span class="badge bg-secondary ms-2">Inactivos: {{ clientes_inactivos|default:0 }}</span>
+                </a>
+                
+                <a href="{% url 'compras_lista' %}" class="btn btn-lg btn-outline-primary" style="min-width:220px;">
+                    <i class="fas fa-history me-2"></i>Historial de Compras
+                </a>
+            </div>
+
+            <hr class="my-4">
+            <p class="text-muted">Panel de gestión: acceso rápido a Inventario, Proveedores, Agenda y Empleados.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

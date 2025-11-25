@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block titulo %}Editar Empleado{% endblock %}
+
+{% block contenido %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h1 class="h3 mb-4">Editar Empleado</h1>
+            <div class="card">
+                <div class="card-body p-4">
+                    <form method="POST">
+                        {% csrf_token %}
+                        {{ formulario.as_p }}
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-primary">Actualizar</button>
+                            <a href="{% url 'estilistas_lista' %}" class="btn btn-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

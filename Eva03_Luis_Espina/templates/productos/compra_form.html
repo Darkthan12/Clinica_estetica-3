@@ -1,0 +1,284 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card border-0 shadow">
+                <div class="card-body p-5" id="compra-card-body">
+                    <!-- Floating messages (toasts) -->
+                    <div aria-live="polite" aria-atomic="true" class="position-relative">
+                        <div id="toast-container" class="position-fixed top-0 end-0 p-3" style="z-index: 1080;">
+                            {% if messages %}
+                                {% for message in messages %}
+                                    {% if 'error' in message.tags %}
+                                        <div class="toast bg-danger text-white" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="5000">
+                                    {% elif 'success' in message.tags %}
+                                        <div class="toast bg-success text-white" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="5000">
+                                    {% elif 'warning' in message.tags %}
+                                        <div class="toast bg-warning text-dark" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="5000">
+                                    {% else %}
+                                        <div class="toast bg-info text-white" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="5000">
+                                    {% endif %}
+                                        <div class="d-flex">
+                                            <div class="toast-body">
+                                                {{ message }}
+                                            </div>
+                                            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <h2 class="card-title mb-4 text-center">Completar Compra</h2>
+                    
+                    <!-- Detalles del Producto -->
+                    <div class="card mb-4 bg-light">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-md-3">
+                                    {% if producto.imagen %}
+                                        <img src="{{ producto.imagen.url }}" class="img-fluid rounded" alt="{{ producto.nombre }}">
+                                    {% else %}
+                                        <div class="bg-secondary rounded d-flex align-items-center justify-content-center" style="height: 150px;">
+                                            <i class="fas fa-image text-white" style="font-size: 2rem;"></i>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-9">
+                                    <h4 class="mb-3">{{ producto.nombre }}</h4>
+                                    <p class="text-muted mb-2">{{ producto.descripcion }}</p>
+                                    <div class="row mt-3">
+                                        <div class="col-md-6">
+                                            <p class="mb-0"><strong>Precio Unitario:</strong></p>
+                                            <h5 class="text-primary">${{ producto.precio }}</h5>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <p class="mb-0"><strong>Stock Disponible:</strong></p>
+                                            <h5 class="text-success">{{ producto.cantidad }} unidades</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form method="post" class="needs-validation" novalidate id="compra-form">
+                        {% csrf_token %}
+                        
+                        <!-- Sección de Cantidad -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">¿Cuántas unidades deseas comprar?</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="id_cantidad" class="form-label">Cantidad *</label>
+                                        {{ formulario.cantidad }}
+                                        {% if formulario.cantidad.errors %}
+                                            <div class="text-danger small mt-1">{{ formulario.cantidad.errors }}</div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Precio Total</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">$</span>
+                                            <input type="text" class="form-control" id="precio-total" value="0.00" readonly>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sección de Datos del Cliente -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">Tus Datos de Entrega</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="id_nombre_cliente" class="form-label">Nombre Completo *</label>
+                                        {{ formulario.nombre_cliente }}
+                                        {% if formulario.nombre_cliente.errors %}
+                                            <div class="text-danger small mt-1">{{ formulario.nombre_cliente.errors }}</div>
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label for="id_email_cliente" class="form-label">Correo Electrónico *</label>
+                                        {{ formulario.email_cliente }}
+                                        {% if formulario.email_cliente.errors %}
+                                            <div class="text-danger small mt-1">{{ formulario.email_cliente.errors }}</div>
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label for="id_telefono_cliente" class="form-label">Teléfono *</label>
+                                        {{ formulario.telefono_cliente }}
+                                        {% if formulario.telefono_cliente.errors %}
+                                            <div class="text-danger small mt-1">{{ formulario.telefono_cliente.errors }}</div>
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label for="id_ciudad_cliente" class="form-label">Ciudad *</label>
+                                        {{ formulario.ciudad_cliente }}
+                                        {% if formulario.ciudad_cliente.errors %}
+                                            <div class="text-danger small mt-1">{{ formulario.ciudad_cliente.errors }}</div>
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="col-12 mb-3">
+                                        <label for="id_direccion_cliente" class="form-label">Dirección *</label>
+                                        {{ formulario.direccion_cliente }}
+                                        {% if formulario.direccion_cliente.errors %}
+                                            <div class="text-danger small mt-1">{{ formulario.direccion_cliente.errors }}</div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Resumen -->
+                        <div class="alert alert-info mb-4">
+                            <h6 class="alert-heading mb-2">📋 Resumen de tu Compra</h6>
+                            <ul class="mb-0 small">
+                                <li>Producto: <strong>{{ producto.nombre }}</strong></li>
+                                <li>Precio Unitario: <strong>${{ producto.precio }}</strong></li>
+                                <li>Cantidad: <strong id="cantidad-resumen">0</strong></li>
+                                <li>Total a Pagar: <strong id="total-resumen">$0.00</strong></li>
+                            </ul>
+                        </div>
+
+                        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                            <button type="submit" class="btn btn-success btn-lg px-4 gap-3">
+                                <i class="fas fa-check me-2"></i>Confirmar Compra
+                            </button>
+                            <a href="{% url 'productos' %}" class="btn btn-outline-secondary btn-lg px-4">
+                                <i class="fas fa-times me-2"></i>Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control, .form-select {
+        border: 1px solid #ddd;
+        padding: 10px;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const precioUnitario = parseFloat('{{ producto.precio }}');
+        const cantidadInput = document.getElementById('cantidad-input');
+        const precioTotalInput = document.getElementById('precio-total');
+        const cantidadResumen = document.getElementById('cantidad-resumen');
+        const totalResumen = document.getElementById('total-resumen');
+        const stock = parseInt('{{ producto.cantidad }}');
+        
+        function actualizarPrecio() {
+            const cantidad = parseInt(cantidadInput.value) || 0;
+            const total = cantidad * precioUnitario;
+            precioTotalInput.value = total.toFixed(2);
+            cantidadResumen.textContent = cantidad;
+            totalResumen.textContent = '$' + total.toFixed(2);
+        }
+        
+        cantidadInput.addEventListener('change', actualizarPrecio);
+        cantidadInput.addEventListener('input', actualizarPrecio);
+        
+        // Inicializar al cargar
+        actualizarPrecio();
+
+        // Si no hay stock, mostrar alerta prominente y deshabilitar submit
+        if(stock <= 0){
+            const compraForm = document.getElementById('compra-form');
+            const submitBtn = compraForm.querySelector('button[type="submit"]');
+            // create alert element similar to other alerts
+            const cardBody = document.getElementById('compra-card-body');
+            const div = document.createElement('div');
+            div.className = 'alert alert-danger alert-dismissible fade show alert-prominent';
+            div.setAttribute('role','alert');
+            div.innerHTML = `<i class="fas fa-exclamation-triangle"></i> <strong class="me-2">Sin stock:</strong> No hay unidades disponibles para este producto. <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>`;
+            cardBody.insertBefore(div, cardBody.firstChild);
+            if(submitBtn){
+                submitBtn.disabled = true;
+                submitBtn.classList.add('disabled');
+            }
+        }
+    });
+
+    // Mostrar toasts de mensajes (si existen)
+    document.addEventListener('DOMContentLoaded', function() {
+        var toastElList = [].slice.call(document.querySelectorAll('.toast'));
+        toastElList.forEach(function (toastEl) {
+            try {
+                var t = new bootstrap.Toast(toastEl);
+                t.show();
+            } catch (e) {
+                // bootstrap may not be available; ignore
+            }
+        });
+    });
+
+    // Custom client-side validation to show prominent alert (like agendar) instead of native tooltips
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('compra-form');
+        const cardBody = document.getElementById('compra-card-body');
+        if(!form || !cardBody) return;
+
+        function removeExistingAlert(){
+            const ex = cardBody.querySelector('.alert-prominent');
+            if(ex) ex.remove();
+        }
+
+        form.addEventListener('submit', function(ev){
+            removeExistingAlert();
+            const selectors = 'input[required], select[required], textarea[required]';
+            const fields = Array.from(form.querySelectorAll(selectors));
+            const missing = [];
+            for(const f of fields){
+                const val = (f.value || '').toString().trim();
+                if(!val){
+                    // build friendly name: try label text
+                    let label = f.closest('.mb-3') ? (f.closest('.mb-3').querySelector('label') ? f.closest('.mb-3').querySelector('label').innerText : f.name) : f.name;
+                    // remove asterisk if present
+                    label = label.replace('*','').trim();
+                    missing.push(label);
+                }
+            }
+
+            if(missing.length){
+                ev.preventDefault();
+                const msg = 'Faltan datos por ingresar: ' + missing.join(', ');
+                // create alert element
+                const div = document.createElement('div');
+                div.className = 'alert alert-danger alert-dismissible fade show alert-prominent';
+                div.setAttribute('role','alert');
+                div.innerHTML = `<i class="fas fa-exclamation-triangle"></i> <strong class="me-2">Faltan datos:</strong> ${msg} <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>`;
+                cardBody.insertBefore(div, cardBody.firstChild);
+                // scroll and focus first missing
+                div.scrollIntoView({behavior:'smooth', block:'center'});
+                const firstEmpty = fields.find(f => !(f.value || '').toString().trim());
+                if(firstEmpty){
+                    try{ firstEmpty.focus(); firstEmpty.classList.add('border','border-danger'); setTimeout(()=>{ firstEmpty.classList.remove('border','border-danger'); },3000);}catch(e){}
+                }
+            }
+        });
+    });
+</script>
+{% endblock contenido %}

@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Nuestros Productos{% endblock %}
+
+{% block contenido %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2 class="mb-0"><i class="fas fa-shopping-bag me-2"></i>Nuestros Productos</h2>
+                {% if user.is_staff %}
+                <a href="{% url 'crear' %}" class="btn btn-success">
+                    <i class="fas fa-plus me-2"></i>Agregar nuevo producto
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Vista Admin: Tabla -->
+    {% if user.is_staff %}
+    <div class="table-responsive">
+        <table class="table table-hover table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for producto in productos %}
+                <tr>
+                    <td>{{ producto.id }}</td>
+                    <td>{{ producto.nombre }}</td>
+                    <td>{{ producto.descripcion|truncatewords:10 }}</td>
+                    <td>${{ producto.precio }}</td>
+                    <td>
+                        <span class="badge {% if producto.cantidad > 10 %}bg-success{% elif producto.cantidad > 0 %}bg-warning{% else %}bg-danger{% endif %}">
+                            {{ producto.cantidad }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="{% url 'editar' producto.id %}" class="btn btn-sm btn-primary" title="Editar">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="{% url 'eliminar' producto.id %}" class="btn btn-sm btn-danger" 
+                           onclick="return confirm('¿Estás seguro que deseas eliminar este producto?');" title="Eliminar">
+                            <i class="fas fa-trash-alt"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <!-- Vista Cliente: Tarjetas -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for producto in productos %}
+        <div class="col">
+            <div class="card h-100">
+                <div class="position-relative" style="height: 160px; overflow: hidden;">
+                    {% if producto.imagen %}
+                        <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}" 
+                             style="height: 100%; width: 100%; object-fit: contain; padding: 10px;">
+                    {% else %}
+                        <div class="d-flex justify-content-center align-items-center h-100 bg-light">
+                            <i class="fas fa-image text-muted" style="font-size: 3rem;"></i>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title text-center mb-3">{{ producto.nombre }}</h5>
+                    <p class="card-text" style="height: 48px; overflow: hidden;">{{ producto.descripcion }}</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="h5 mb-0 text-primary">${{ producto.precio }}</span>
+                        <span class="badge bg-info">Stock: {{ producto.cantidad }}</span>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-top-0">
+                    <div class="d-flex justify-content-center">
+                        <a href="{% url 'comprar' producto.id %}" class="btn btn-primary w-100">
+                            <i class="fas fa-shopping-cart me-1"></i>Comprar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

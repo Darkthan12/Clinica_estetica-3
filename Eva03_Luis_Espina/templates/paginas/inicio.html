@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Inicio - Clínica Estética{% endblock %}
+
+{% block contenido %}
+<!-- Hero Section -->
+<div class="position-relative overflow-hidden">
+    <div class="container px-4 py-5">
+        <div class="row flex-lg-row-reverse align-items-center g-5 py-5">
+            <div class="col-12 col-lg-6">
+                <img src="{% static 'Imagenes/Imagen-inicio.jpg' %}" 
+                     class="d-block mx-lg-auto img-fluid rounded-4 shadow" alt="Clínica Estética"
+                     style="object-fit: cover; height: 400px; width: 100%;">
+            </div>
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-3">Bienvenido a Nuestra Clínica Estética</h1>
+                <p class="lead mb-4">Descubre nuestros servicios estéticos de última generación. Cuidamos tu belleza y bienestar con los mejores profesionales y tecnología de punta.</p>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                    <a href="{% url 'productos' %}" class="btn btn-primary btn-lg px-4" style="flex: 1; max-width: 200px;">
+                        <i class="fas fa-shopping-bag me-2"></i>Productos
+                    </a>
+
+                    {% if user.is_authenticated and user.is_staff %}
+                    <a href="{% url 'servicios_lista' %}" class="btn btn-info btn-lg px-4" style="flex: 1; max-width: 250px; font-size: 1.1rem; padding: 12px 20px !important;">
+                        <i class="fas fa-calendar-check me-2"></i>Administrar Agenda
+                    </a>
+                    {% else %}
+                    <a href="{% url 'agendar_cita' %}" class="btn btn-success btn-lg px-4" style="flex: 1; max-width: 250px; font-size: 1.1rem; padding: 12px 20px !important;">
+                        <i class="fas fa-spa me-2"></i>Agendar Cita
+                    </a>
+                    {% endif %}
+
+                    <a href="{% url 'nosotros' %}" class="btn btn-outline-secondary btn-lg px-4" style="flex: 1; max-width: 200px;">
+                        <i class="fas fa-info-circle me-2"></i>Conócenos
+                    </a>
+                </div>
+                
+                <!-- Admin Only Section: enlace al panel central -->
+                {% if user.is_staff %}
+                <div class="mt-4">
+                    <div class="alert alert-info" role="alert">
+                        <h5 class="alert-heading">Panel de Administrador</h5>
+                        <p class="mb-0">Acceso rápido a secciones administrativas</p>
+                    </div>
+                    <a href="{% url 'admin_panel' %}" class="btn btn-lg btn-primary mt-3">
+                        <i class="fas fa-th-large me-2"></i>Abrir Panel de Gestión
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container px-4 py-5">
+    <div class="row g-4 py-5 row-cols-1 row-cols-lg-3">
+        <div class="col d-flex align-items-start">
+            <div class="text-center w-100">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-certificate fa-2x text-primary"></i>
+                </div>
+                <h3 class="fs-4">Profesionales Certificados</h3>
+                <p>Contamos con un equipo de especialistas en tratamientos estéticos con amplia experiencia.</p>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start">
+            <div class="text-center w-100">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-microscope fa-2x text-primary"></i>
+                </div>
+                <h3 class="fs-4">Tecnología de Punta</h3>
+                <p>Utilizamos equipos de última generación para garantizar resultados excepcionales.</p>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start">
+            <div class="text-center w-100">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-smile fa-2x text-primary"></i>
+                </div>
+                <h3 class="fs-4">Resultados Garantizados</h3>
+                <p>Te brindamos los mejores resultados en cada tratamiento con total seguridad.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Featured Services -->
+<div class="container px-4 pb-5">
+    <h2 class="text-center mb-5">Nuestros Servicios</h2>
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100 transition" style="transition: transform 0.3s ease;">
+                <div class="bg-primary p-4 d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <i class="fas fa-spa fa-5x text-white"></i>
+                </div>
+                <div class="card-body text-center">
+                    <h5 class="card-title">Rejuvenecimiento Facial</h5>
+                    <p class="card-text">Restaura la juventud de tu piel con nuestros tratamientos faciales avanzados. Utilizamos técnicas modernas para eliminar arrugas y líneas de expresión.</p>
+                    <small class="text-muted">Con profesionales certificados</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100 transition" style="transition: transform 0.3s ease;">
+                <div class="bg-success p-4 d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <i class="fas fa-bolt fa-5x text-white"></i>
+                </div>
+                <div class="card-body text-center">
+                    <h5 class="card-title">Depilación Láser</h5>
+                    <p class="card-text">Elimina vello permanentemente con tecnología láser de última generación. Resultados duraderos, piel suave y sin irritación.</p>
+                    <small class="text-muted">Tratamiento indoloro y efectivo</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100 transition" style="transition: transform 0.3s ease;">
+                <div class="bg-danger p-4 d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <i class="fas fa-heartbeat fa-5x text-white"></i>
+                </div>
+                <div class="card-body text-center">
+                    <h5 class="card-title">Tratamientos Corporales</h5>
+                    <p class="card-text">Moldea y define tu figura con nuestros tratamientos corporales efectivos. Reduce medidas y mejora la elasticidad de tu piel.</p>
+                    <small class="text-muted">Resultados visibles en poco tiempo</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100 transition" style="transition: transform 0.3s ease;">
+                <div class="bg-info p-4 d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <i class="fas fa-lips fa-5x text-white"></i>
+                </div>
+                <div class="card-body text-center">
+                    <h5 class="card-title">Aumento de Labios</h5>
+                    <p class="card-text">Potencia tu sonrisa con nuestros tratamientos de aumento de labios. Resultados naturales y proporcionales con materiales de calidad premium.</p>
+                    <small class="text-muted">Resultados naturales garantizados</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100 transition" style="transition: transform 0.3s ease;">
+                <div class="bg-warning p-4 d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <i class="fas fa-eye fa-5x text-white"></i>
+                </div>
+                <div class="card-body text-center">
+                    <h5 class="card-title">Tratamiento de Ojeras</h5>
+                    <p class="card-text">Elimina las ojeras y bolsas bajo los ojos. Recupera una mirada fresca y descansada con nuestros tratamientos especializados.</p>
+                    <small class="text-muted">Rejuvenecimiento del contorno de ojos</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100 transition" style="transition: transform 0.3s ease;">
+                <div class="bg-secondary p-4 d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <i class="fas fa-gem fa-5x text-white"></i>
+                </div>
+                <div class="card-body text-center">
+                    <h5 class="card-title">Peeling Químico</h5>
+                    <p class="card-text">Exfoliación profunda que renueva tu piel. Elimina manchas, cicatrices y mejora la textura general de tu rostro.</p>
+                    <small class="text-muted">Renovación celular efectiva</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-center mt-5">
+        <a href="{% url 'agendar_cita' %}" class="btn btn-primary btn-lg">
+            <i class="fas fa-calendar-alt me-2"></i>Agenda tu Consulta Hoy
+        </a>
+    </div>
+</div>
+
+<!-- Products Section -->
+<div class="container px-4 pb-5">
+    <h2 class="text-center mb-5">Productos Recomendados</h2>
+    <p class="text-center text-muted mb-4">Complementa tus tratamientos con nuestros productos de belleza premium</p>
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="bg-light p-4 d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <i class="fas fa-bottle-water fa-5x text-secondary"></i>
+                </div>
+                <div class="card-body text-center">
+                    <h5 class="card-title">Serums y Ampollas</h5>
+                    <p class="card-text">Potentes concentrados para potenciar los resultados de tus tratamientos.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="bg-light p-4 d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <i class="fas fa-jar fa-5x text-secondary"></i>
+                </div>
+                <div class="card-body text-center">
+                    <h5 class="card-title">Cremas Especializadas</h5>
+                    <p class="card-text">Fórmulas avanzadas para cuidado diario de la piel tras los tratamientos.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="bg-light p-4 d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <i class="fas fa-spray-can fa-5x text-secondary"></i>
+                </div>
+                <div class="card-body text-center">
+                    <h5 class="card-title">Protectores Solar</h5>
+                    <p class="card-text">Protección UV esencial para mantener los resultados de tus tratamientos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-center">
+        <a href="{% url 'productos' %}" class="btn btn-outline-primary btn-lg">
+            <i class="fas fa-shopping-bag me-2"></i>Ver Todos los Productos
+        </a>
+    </div>
+</div>
+{% endblock %}
